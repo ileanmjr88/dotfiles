@@ -29,5 +29,14 @@ git config -f ~/.gitconfig.local user.email "you@work.com"
 
 ## Neovim requirements
 
-Neovim ≥ 0.10, git, a Nerd Font, a C compiler, `ripgrep`, `fd`, and Node LTS
-(for some language servers).
+Neovim ≥ 0.11, git, a Nerd Font, a C compiler, `ripgrep`, `fd`, and Node LTS
+(for some language servers). Optional extras: `lazygit`, `gdu`, `bottom`, the
+`tree-sitter` CLI, Go and Python 3 (for the language packs).
+
+**Debian trixie:** one root script installs all of it. Debian's own `neovim` is
+0.10, so it installs the upstream Neovim release into `/opt/nvim`:
+
+```sh
+sudo ~/github/dotfiles/install-deps-debian.sh   # NO_FONT=1 to skip the Nerd Font, UPDATE=1 to refresh nvim/tree-sitter
+~/github/dotfiles/install.sh                    # then, as your normal user
+```
