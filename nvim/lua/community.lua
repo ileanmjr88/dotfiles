@@ -26,4 +26,10 @@ return {
   -- Test runner UI. The go / python / typescript packs auto-attach their neotest
   -- adapters (neotest-golang, neotest-python, neotest-jest) now that this core is present.
   { import = "astrocommunity.test.neotest" },
+  -- Side-by-side diffs, file/repo history and 3-way merge conflicts (:DiffviewOpen).
+  -- Keymaps are in lua/plugins/diffview.lua. Full git UI: lazygit on <Leader>gg.
+  { import = "astrocommunity.git.diffview-nvim" },
+  -- Task runner ("run configurations"): detects package.json scripts, Makefiles,
+  -- go/cargo/just targets. Maps under <Leader>M.
+  { import = "astrocommunity.code-runner.overseer-nvim" },
 }
