@@ -46,6 +46,7 @@ apt-get update
 PKGS=(
     ca-certificates curl wget git unzip tar gzip xz-utils fontconfig
     build-essential                    # C compiler + make: treesitter parsers, some mason tools
+    cmake                              # cpp pack (cmake-tools) + ctest for neotest-ctest
     ripgrep fd-find                    # pickers: live grep / find files
     xdg-utils                          # gx: open file/URL with system opener
     xclip wl-clipboard                 # system clipboard on X11 / Wayland

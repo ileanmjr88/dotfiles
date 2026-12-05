@@ -4,9 +4,11 @@
 --   JS/TS (vitest, jest)  *.test.{js,ts,jsx,tsx,…}  *.spec.{…}
 --   Python (pytest)       test_*.py  *_test.py
 --   Go                    *_test.go
+--   C/C++ (CTest)         *_test.cpp  *_tests.cpp  test_*.cpp  (also .cc / .cxx)
 --
 -- Adapters: vitest is in lua/plugins/neotest-vitest.lua; jest / python / go come
--- from the AstroCommunity language packs in lua/community.lua.
+-- from the AstroCommunity language packs in lua/community.lua; C/C++ is in
+-- lua/plugins/neotest-ctest.lua.
 
 -- Lua patterns matched against the buffer's file name (basename).
 local test_file_patterns = {
@@ -16,6 +18,10 @@ local test_file_patterns = {
   "_test%.py$",
   "_test%.go$",
 }
+-- C/C++: same rule as lua/plugins/neotest-ctest.lua.
+for _, ext in ipairs { "cpp", "cc", "cxx" } do
+  vim.list_extend(test_file_patterns, { "_tests?%." .. ext .. "$", "^test_.*%." .. ext .. "$" })
+end
 
 -- Menu entries: { label, command }. Labels escape spaces for :menu.
 local menu_items = {
