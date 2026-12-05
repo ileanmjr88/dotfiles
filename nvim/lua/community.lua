@@ -32,4 +32,8 @@ return {
   -- Task runner ("run configurations"): detects package.json scripts, Makefiles,
   -- go/cargo/just targets. Maps under <Leader>M.
   { import = "astrocommunity.code-runner.overseer-nvim" },
+  -- HTTP client for .http files (Postman-style, same format as JetBrains / VS Code
+  -- REST Client), using curl. <Leader>rr runs the request under the cursor.
+  -- Example: examples/api.http. (Not kulala: its backend needs a license token.)
+  { import = "astrocommunity.programming-language-support.rest-nvim" },
 }
