@@ -27,4 +27,3 @@ return {
   -- adapters (neotest-golang, neotest-python, neotest-jest) now that this core is present.
   { import = "astrocommunity.test.neotest" },
 }
-
