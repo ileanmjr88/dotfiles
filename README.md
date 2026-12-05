@@ -2,7 +2,7 @@
 
 Public, portable config I want on every machine (including work laptops):
 
-- `nvim/` — AstroNvim config → `~/.config/nvim`
+- `nvim/` — AstroNvim config → `~/.config/nvim` ([keymap cheat sheet](nvim/README.md))
 - `gitconfig` — git settings and aliases → `~/.gitconfig`
 
 ## Install
