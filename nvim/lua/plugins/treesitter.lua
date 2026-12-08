@@ -1,5 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
-
 -- Customize Treesitter
 -- --------------------
 -- Treesitter customizations are handled with AstroCore
@@ -8,17 +6,19 @@ if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
-  ---@type AstroCoreOpts
-  opts = {
-    treesitter = {
-      highlight = true, -- enable/disable treesitter based highlighting
-      indent = true, -- enable/disable treesitter based indentation
-      auto_install = true, -- enable/disable automatic installation of detected languages
-      ensure_installed = {
-        "lua",
-        "vim",
-        -- add more arguments for adding more treesitter parsers
-      },
-    },
-  },
+  -- Function form so these are appended to the lists the community packs build,
+  -- instead of a plain opts table replacing them.
+  ---@param opts AstroCoreOpts
+  opts = function(_, opts)
+    opts.treesitter = opts.treesitter or {}
+    opts.treesitter.ensure_installed = require("astrocore").list_insert_unique(opts.treesitter.ensure_installed or {}, {
+      "lua",
+      "vim",
+      -- neotest-vitest / neotest-jest find tests by parsing the file with
+      -- these; without them no tests are discovered in *.test.ts(x) files.
+      "javascript",
+      "typescript",
+      "tsx",
+    })
+  end,
 }
