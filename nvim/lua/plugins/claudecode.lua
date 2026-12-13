@@ -1,7 +1,14 @@
 return {
   "coder/claudecode.nvim",
   dependencies = { "folke/snacks.nvim" },
-  config = true,
+  opts = {
+    terminal = {
+      -- Keep Claude in a Neovim (snacks) split. Since claudecode.nvim 15e37a5,
+      -- provider "auto" opens a native Ghostty/Rex pane instead when Neovim runs
+      -- in one, which drives Ghostty over AppleScript on macOS.
+      provider = "snacks",
+    },
+  },
   -- Register the commands as lazy-load stubs so they show up in the command
   -- palette / `:` completion before the plugin has been triggered for the first
   -- time. Invoking any of them still lazy-loads the plugin on demand.
